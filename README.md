@@ -1,7 +1,7 @@
 # Knotslikkers progression chart: setup guide
 
 You will set up two free things:
-- **Firebase** stores everyone's counts so all three of you see the same chart live.
+- **Firebase** stores everyone's counts so all four of you see the same chart live.
 - **GitHub Pages** shows the website at a link you can share.
 
 Total time: about 20 minutes. Neither needs a credit card for this small use. The menu names below match what I know, but buttons sometimes move, so follow the idea if a label differs.
@@ -31,7 +31,7 @@ These values are not passwords, so it is fine that they end up on a public websi
 ## Part 3: First use and the group code
 1. Open your site. It asks for a **group code**. Make up a long secret word with at least 8 letters or numbers, for example `knots-2026-licker`.
 2. Press **Copy invite link** and send it to your group chat. Opening that link signs them in automatically.
-3. Everyone then picks their own account under **I am...** and uses the + and - buttons.
+3. Everyone then picks their own account (Knotserburg, knotshoofd, KnotsVocht or Knots Korst) under **I am...** and uses the + and - buttons.
 
 The group code works like a password. Anyone who knows it can change the chart, and nobody can find it by browsing, so share it only with your group. To switch to a new code later, press **Change group code**; it starts a fresh, empty chart.
 

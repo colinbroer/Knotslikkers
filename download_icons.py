@@ -33,13 +33,19 @@ for n in dict.fromkeys(names):
     if os.path.exists(path):
         continue
     base = ALIASES.get(n, n)
+    # Wiki file names are case sensitive after the first letter, so also try "Scythe of Vitur" style capitals.
+    small = {"of", "the", "and", "to", "in"}
+    titled = " ".join(w if (i and w.lower() in small) else w[:1].upper() + w[1:] for i, w in enumerate(base.split(" ")))
     data = None
-    for suf in SUFFIXES:
-        try:
-            data = fetch(base + suf)
+    for cand in dict.fromkeys([base, titled]):
+        for suf in SUFFIXES:
+            try:
+                data = fetch(cand + suf)
+                break
+            except Exception:
+                continue
+        if data:
             break
-        except Exception:
-            continue
     if data:
         open(path, "wb").write(data)
         print("ok     ", n)
