@@ -39,7 +39,11 @@ h1{font:700 38px/1 "Pixelify Sans",Georgia,serif;color:var(--title);margin:0;tex
 .box img{position:relative;max-width:62px;max-height:62px;image-rendering:pixelated;filter:drop-shadow(0 0 2px #000)}
 .box .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;word-break:break-word;text-shadow:1px 1px 0 #000;font-weight:600}
 .box .ck{position:absolute;right:3px;top:1px;color:var(--done);font:700 18px system-ui,sans-serif;text-shadow:1px 1px 0 #000}
-.pm{position:absolute;right:3px;bottom:3px;display:flex;gap:2px}
+.lnk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
+.lnk:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+a.nmx{display:block;text-decoration:none}
+a.nmx:hover{text-decoration:underline;color:#fff}
+.pm{z-index:2;position:absolute;right:3px;bottom:3px;display:flex;gap:2px}
 .pm button{position:relative;width:16px;height:16px;padding:0;background:rgba(20,15,8,.6);color:#f3e9cc;border:1px solid rgba(0,0,0,.7);border-radius:2px;font:700 13px/1 system-ui,sans-serif;cursor:pointer}
 .pm button::after{content:"";position:absolute;inset:-4px}
 .pm button:hover:not(:disabled){background:rgba(20,15,8,.9);color:var(--done)}
@@ -101,9 +105,9 @@ function render(){
    const img=new Image();img.alt="";img.loading="lazy";const wikiUrl="https://oldschool.runescape.wiki/images/"+encodeURIComponent(it[0].replace(/ /g,"_")).replace(/%28/g,"(").replace(/%29/g,")")+".png";img.src="icons/"+slug(it[0])+".png";
    const t=h("span","t",vis(it[0]));
    img.onload=()=>{t.style.display="none"};let tried=0;img.onerror=()=>{if(!tried++)img.src=wikiUrl;else img.remove()};
-   b.append(img,t);if(isDone)b.append(h("span","ck","✓"));
+   const wp=(typeof WIKI_PAGES!=="undefined"&&WIKI_PAGES[it[0]])||it[3]||it[0],wurl="https://oldschool.runescape.wiki/w/"+encodeURIComponent(String(wp).replace(/ /g,"_"));const lk=h("a","lnk");lk.href=wurl;lk.target="_blank";lk.rel="noopener noreferrer";lk.title=b.title;lk.setAttribute("aria-label","Open "+it[0]+" on the OSRS wiki");lk.append(img,t);b.append(lk);if(isDone)b.append(h("span","ck","✓"));
    const pm=h("div","pm"),mi=h("button",null,"−"),pl=h("button",null,"+");mi.type=pl.type="button";mi.setAttribute("aria-label","Remove one "+it[0]+" for "+names[me]);pl.setAttribute("aria-label","Add one "+it[0]+" for "+names[me]);mi.disabled=(mine(it,me)-base(it,me))<=0;mi.onclick=()=>toggle(it,-1);pl.onclick=()=>toggle(it,1);pm.append(mi,pl);b.append(pm);
-   w.append(b,bar,h("div","cnt",c+"/"+need),h("div","nmx",vis(it[0])));g.append(w)});
+   const nl=h("a","nmx",vis(it[0]));nl.href=wurl;nl.target="_blank";nl.rel="noopener noreferrer";w.append(b,bar,h("div","cnt",c+"/"+need),nl);g.append(w)});
   col.append(g);sg.append(col);ch.append(sg)});
  const s=$("#stats");s.replaceChildren(h("span",null,"Group boxes complete: "+done+" of "+total));
  names.forEach((n,i)=>s.append(h("span",PC[i],n+": "+per[i]+" items")));

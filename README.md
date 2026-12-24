@@ -54,3 +54,6 @@ Important:
 - Counts are saved under the item's name. **Do not rename an item you have already ticked**, or its count starts again from zero. Add a new item and delete the old one instead.
 - Use the exact wiki name so the icon can be found.
 - You can always send me the text of `items.js` plus what you want changed and I will give you the updated file to paste back.
+
+## Wiki links
+Clicking an item's picture or name opens its OSRS wiki page in a new tab. If one goes to the wrong page, add a line to `WIKI_PAGES` at the top of `items.js`, for example `"Zeal": "Zeal (prayer)"`, using the exact wiki page name.

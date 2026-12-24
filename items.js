@@ -4,6 +4,21 @@
 // Each line like  ["Stage name", [ ...items... ]],  is one stage (a group of boxes with an arrow after it).
 // Use the exact OSRS wiki item name so the icon can be found. Do NOT rename an item you have already ticked,
 // because its saved counts are stored under its name. Add a new item instead and delete the old one.
+// WIKI LINKS: clicking an item's picture or name opens https://oldschool.runescape.wiki/w/<item name>.
+// If a link lands on the wrong page, add a line here:  "Name in the list": "Exact wiki page name",
+const WIKI_PAGES = {
+  "Easy combat achievements": "Combat Achievements",
+  "Medium combat achievements": "Combat Achievements",
+  "Hard combat achievements": "Combat Achievements",
+  "Elite combat achievements": "Combat Achievements",
+  "Master combat achievements": "Combat Achievements",
+  "Grandmaster combat achievements": "Combat Achievements",
+  "Elite achievement diaries": "Achievement Diary",
+  "Serpentine helm (uncharged)": "Serpentine helm",
+  "Blade of Saeldor": "Blade of Saeldor (inactive)",
+  "Ascension crossbows": "Ascension crossbows"
+};
+
 const STAGES=[
 ["Already banked",[["Bow of Faerdhinen",3,[1,1,1]],["Fire cape",3,[1,1,1]],["Slayer helmet (i)",3,[1,1,1]],["Berserker ring (i)",3,[1,1,1]]]],
 ["Achievements",[["Easy combat achievements",3],["Medium combat achievements",3],["Hard combat achievements",3],["Elite combat achievements",3],["Master combat achievements",3],["Grandmaster combat achievements",3],["Elite achievement diaries",3]]],
